@@ -1,0 +1,17 @@
+# Spine Teaching Simulators
+
+Built files of browser-based teaching simulators for spine surgery. This repository only serves the web pages; it contains no build tooling.
+
+- **Reduction Simulator 3D** (`reduction/`), version 3.2.0: posterior reduction of thoracolumbar burst fractures (AO Spine A3/A4). Installable on iPad via Safari, Share, "Add to Home Screen"; runs offline after the first visit.
+
+Educational concept demonstrators, not for clinical decision-making. Not an AO product.
+
+## Rights
+
+© 2026 Siegmund Lang. All rights reserved. No licence is granted for the simulator code or design.
+
+Third-party parts:
+
+- Anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). The vertebra surfaces were modified (local frames, smoothing, normalisation, fracture fragments).
+- three.js r149, MIT licence.
+- IBM Plex Sans and IBM Plex Mono (© IBM Corp.), Archivo (© The Archivo Project Authors), SIL Open Font License 1.1.

@@ -1,0 +1,33 @@
+{
+ "name": "Reduction Simulator 3D",
+ "short_name": "Reduction 3D",
+ "description": "Educational concept demonstrator: posterior reduction of thoracolumbar burst fractures (AO Spine A3/A4). Not for clinical decision-making. Not an AO product.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#edf0f3",
+ "theme_color": "#edf0f3",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
