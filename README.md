@@ -2,7 +2,7 @@
 
 Built files of browser-based teaching simulators for spine surgery. This repository only serves the web pages; it contains no build tooling.
 
-- **Reduction Simulator 3D** (`reduction/`), version 3.2.0: posterior reduction of thoracolumbar burst fractures (AO Spine A3/A4). Installable on iPad via Safari, Share, "Add to Home Screen"; runs offline after the first visit.
+- **Reduction Simulator 3D** (`reduction/`), version 3.2.1: posterior reduction of thoracolumbar burst fractures (AO Spine A3/A4). Installable on iPad via Safari, Share, "Add to Home Screen"; runs offline after the first visit.
 
 Educational concept demonstrators, not for clinical decision-making. Not an AO product.
 

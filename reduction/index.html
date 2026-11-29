@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Reduction 3D">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script>window.__PWA="3.2.0";</script>
+<script>window.__PWA="3.2.1";</script>
 <title>Reduction Simulator 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -260,7 +260,7 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
 .sheet p, .sheet li { font-size: 13px; }
 .sheet ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .sheet a { color: var(--accent); }
-#errbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; background: var(--bad); color: #fff; font: 12px/1.45 var(--mono); padding: 9px 13px; white-space: pre-wrap; }
+#errbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; cursor: pointer; padding-bottom: calc(9px + env(safe-area-inset-bottom, 0px)); background: var(--bad); color: #fff; font: 12px/1.45 var(--mono); padding: 9px 13px; white-space: pre-wrap; }
 
 /* ---------- narrower screens: stage on top (sticky), controls flow beneath ---------- */
 @media (max-width: 1180px) {
@@ -311,6 +311,7 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
 .pwa[data-s="ok"] i { background: var(--ok); } .pwa[data-s="ok"] { color: var(--ok); }
 .install { border: 1px solid var(--line); border-radius: 10px; background: var(--surface2); padding: 9px 11px; margin: 8px 0 0; font-size: 12.5px; }
 .install ol { margin: 5px 0 0; padding-left: 18px; } .install li { margin: 2px 0; }
+.diag { font: 11.5px/1.5 var(--mono); color: var(--muted); margin: 8px 0 0; word-break: break-word; }
 </style>
 </head>
 <body>
@@ -371,7 +372,7 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
 
   <footer class="foot gut">
     <span>Educational concept demonstrator, not for clinical decision-making. Not an AO product.</span>
-    <span>Concept: Siegmund Lang, M.D. · v3.2 · Anatomy: BodyParts3D (CC BY 4.0) <span class="pwa" id="pwaDot" hidden><i></i><span></span></span></span>
+    <span>Concept: Siegmund Lang, M.D. · v3.2.1 · Anatomy: BodyParts3D (CC BY 4.0) <span class="pwa" id="pwaDot" hidden><i></i><span></span></span></span>
   </footer>
 </div>
 
@@ -391,10 +392,11 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
     <h3>Anatomy</h3>
     <p>The vertebrae T11–L3 are real surface models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). They were modified for this simulator: put into a local frame, smoothed, L2 normalised to parallel endplates, L3 re-positioned under it, L1 fractured into fragments. Pedicle position, canal diameter, disc heights and body dimensions used by the mechanics are measured on these surfaces. Screw diameters (4.5 to 6 mm) are chosen to fit the pedicles of this specimen. Discs, ligaments and dural sac are generated between them; ribs are not shown.</p>
     <h3>Use on an iPad, also offline</h3>
-    <p id="pwaState">This copy runs from a single file or a preview. For the offline app, open the hosted address of the simulator.</p>
+    <p id="pwaState">This copy runs from a single file or a preview. The installable offline version is at <a href="https://langsiegmund-pixel.github.io/spine-simulators/reduction/" target="_blank" rel="noopener">langsiegmund-pixel.github.io/spine-simulators/reduction</a>: open it in Safari, then Share and Add to Home Screen.</p>
     <div class="install" id="pwaHow" hidden><b>Install once, then use without internet</b>
       <ol><li>Open this page in <b>Safari</b> while online.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Start the simulator from the new icon. On the day you need it, open it once while online: iOS may clear the offline copy of apps that were not used for some time.</li></ol>
     </div>
+    <p class="diag" id="diag"></p>
     <h3>Software</h3>
     <p>three.js r149 (MIT licence). Typefaces IBM Plex Sans and IBM Plex Mono (© IBM Corp.) and Archivo (© The Archivo Project Authors), SIL Open Font License 1.1. Everything is contained in this page; nothing is loaded from other servers.</p>
     <h3>Sources</h3>
@@ -413,7 +415,16 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
 </div>
 <div id="errbar" hidden></div>
 
-<script>window.onerror=function(msg,src,line,col){try{var b=document.getElementById("errbar");if(b){b.hidden=false;b.textContent="Script error (please report): "+msg+"  @ "+line+":"+col;}}catch(e){}return false;};</script>
+<script>window.__VERSION="3.2.1";(function(){
+var bar=document.getElementById("errbar");
+if(bar)bar.addEventListener("click",function(){bar.hidden=true;});
+window.__diag={errors:0,foreign:0,last:""};
+function foreign(msg,src,line){var m=String(msg==null?"":msg).replace(/^\s+|\s+$/g,"");return(/^script error\.?$/i.test(m)&&!line)||/^(webkit-masked-url|safari-web-extension|safari-extension|chrome-extension|moz-extension|user-script):/i.test(String(src||""));}
+window.__showError=function(text){try{window.__diag.errors++;window.__diag.last=text;if(bar){bar.hidden=false;bar.textContent=text+"   (tap to close)";}}catch(e){}};
+window.onerror=function(msg,src,line,col){
+  if(foreign(msg,src,line)){window.__diag.foreign++;try{if(window.__diagPaint)window.__diagPaint();}catch(e){}return false;}
+  window.__showError("Script error (please report): "+msg+"  @ "+line+":"+col);try{if(window.__diagPaint)window.__diagPaint();}catch(e){}return false;};
+})();</script>
 <script>/* three.js r149 (MIT licence) */
 /**
  * @license
@@ -2187,7 +2198,22 @@ var APP = (function () {
   return { boot: boot, state: function () { return S; }, result: function () { return R; }, set: setKey, range: setRange, go: go };
 })();
 
-(function(){try{var t0=window.performance&&performance.now?performance.now():0;APP.boot();window.__bootMs=(window.performance&&performance.now?performance.now():0)-t0;}catch(e){var b=document.getElementById("errbar");if(b){b.hidden=false;b.textContent=(/webgl/i.test(String(e&&e.message))?"This browser could not start WebGL, which the 3D view needs. ":"Start-up error (please report): ")+(e&&e.message);}if(window.console)console.error(e);}})();
+(function(){try{var t0=window.performance&&performance.now?performance.now():0;APP.boot();window.__bootMs=(window.performance&&performance.now?performance.now():0)-t0;}catch(e){window.__showError((/webgl/i.test(String(e&&e.message))?"This browser could not start WebGL, which the 3D view needs. ":"Start-up error (please report): ")+(e&&e.message));if(window.console)console.error(e);}})();
+/* Diagnostics line in the About panel: what a user can photograph when something looks wrong. */
+(function () {
+  function paint() {
+    var el = document.getElementById("diag"); if (!el) return;
+    var d = window.__diag || { errors: 0, foreign: 0, last: "" }, gl = "WebGL ?", sa = false;
+    try { gl = VIEW.dbg().renderer.capabilities.isWebGL2 ? "WebGL 2" : "WebGL 1"; } catch (e) {}
+    try { sa = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); } catch (e) {}
+    el.textContent = "Diagnostics: v" + (window.__VERSION || "?") + " · " + gl + " · " + window.innerWidth + "×" + window.innerHeight + " @" + (Math.round((window.devicePixelRatio || 1) * 100) / 100) +
+      " · " + (sa ? "home-screen app" : "browser tab") + " · script errors: " + d.errors + (d.last ? " (" + d.last + ")" : "") +
+      " · ignored messages from scripts outside this page: " + d.foreign;
+  }
+  window.__diagPaint = paint;
+  paint(); window.addEventListener("resize", paint);
+  var btn = document.getElementById("btnAbout"); if (btn) btn.addEventListener("click", paint);
+})();
 /* Offline copy for the hosted version (home-screen web app). Inert in single-file and preview copies. */
 (function () {
   var dot = document.getElementById("pwaDot"), state = document.getElementById("pwaState"), how = document.getElementById("pwaHow");
