@@ -3,6 +3,7 @@
 Built files of browser-based teaching simulators for spine surgery. This repository only serves the web pages; it contains no build tooling.
 
 - **Reduction Simulator 3D** (`reduction/`), version 3.2.1: posterior reduction of thoracolumbar burst fractures (AO Spine A3/A4). Installable on iPad via Safari, Share, "Add to Home Screen"; runs offline after the first visit.
+- **Mandible Fracture Simulator** (`mandible/`), version 0.2: reduction and osteosynthesis of mandibular fractures (simple fractures and a comminuted body fracture). Single page, everything embedded; not set up as a home-screen app.
 
 Educational concept demonstrators, not for clinical decision-making. Not an AO product.
 
@@ -12,6 +13,6 @@ Educational concept demonstrators, not for clinical decision-making. Not an AO p
 
 Third-party parts:
 
-- Anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). The vertebra surfaces were modified (local frames, smoothing, normalisation, fracture fragments).
-- three.js r149, MIT licence.
+- Anatomy: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). The vertebra surfaces were modified (local frames, smoothing, normalisation, fracture fragments). For the mandible simulator the mandible, teeth, maxillae, zygomatic and temporal bones and masticatory muscles were decimated, the bone below the occlusal plane stretched by 12 %, and fracture fragments cut.
+- three.js r149 (reduction) and r147 (mandible), MIT licence.
 - IBM Plex Sans and IBM Plex Mono (© IBM Corp.), Archivo (© The Archivo Project Authors), SIL Open Font License 1.1.
