@@ -1,0 +1,33 @@
+{
+ "name": "10 Steps to TLIF",
+ "short_name": "TLIF 3D",
+ "description": "Educational concept demonstrator: open TLIF L4/5 in ten steps (interactive 3D trainer). Not for clinical decision-making. Not an AO product.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f3ee",
+ "theme_color": "#f4f3ee",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

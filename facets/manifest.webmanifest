@@ -1,0 +1,33 @@
+{
+ "name": "Locked Facet Reduction",
+ "short_name": "Locked Facets",
+ "description": "Educational concept demonstrator: closed, anterior and posterior reduction of locked cervical facets C5/6 (interactive 3D trainer). Not for clinical decision-making. Not an AO product.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f3ee",
+ "theme_color": "#f4f3ee",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
