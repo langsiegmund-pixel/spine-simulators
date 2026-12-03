@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Reduction 3D">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script>window.__PWA="3.2.1";</script>
+<script>window.__PWA="3.3.0";</script>
 <title>Reduction Simulator 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -372,7 +372,7 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
 
   <footer class="foot gut">
     <span>Educational concept demonstrator, not for clinical decision-making. Not an AO product.</span>
-    <span>Concept: Siegmund Lang, M.D. · v3.2.1 · Anatomy: BodyParts3D (CC BY 4.0) <span class="pwa" id="pwaDot" hidden><i></i><span></span></span></span>
+    <span>Concept: Siegmund Lang, M.D. · v3.3 · Anatomy: BodyParts3D (CC BY 4.0) <span class="pwa" id="pwaDot" hidden><i></i><span></span></span></span>
   </footer>
 </div>
 
@@ -385,12 +385,21 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
       <li>Screws are rigid in their vertebra. A monoaxial head, or any head once its set screw is tight, holds the rod at a fixed angle to the screw. An open polyaxial head swivels about the spherical screw head and transmits nothing.</li>
       <li>Rods keep their length and shape. During distraction the heads slide along the rod and follow its curve.</li>
       <li>The end positions are solved geometrically: every angle-stable head has to sit on the rod at its fixed angle. The kyphosis hinges on the posterior wall unless the construct blocks it (C-washers move the hinge to the rod).</li>
-      <li>The sliders are forces. The tissues answer with a stiffening curve: much travel at first, less and less for the same extra force. Extension stops at about 10° of lordosis (ALL, facets); the discs open by 2 mm at most beyond the restored posterior wall (3 mm with a torn PLL).</li>
-      <li>Fragments: rim and wall fragments hang on annulus, ALL and PLL and follow the restored length. Central endplate fragments have no soft-tissue attachment and stay impacted, which leaves the void that the load-sharing score warns about. Use <b>Section</b> to look inside.</li>
+      <li>The sliders are forces. The tissues answer with a stiffening curve: much travel at first, less and less for the same extra force. Extension stops at about 10° of lordosis (ALL, facets); the discs open by 2 mm at most beyond the restored posterior wall (3 mm with torn posterior ligaments).</li>
+      <li>Fracture pattern: generic, not a copy of one patient. A3 (incomplete burst): superior endplate and posterior wall are broken, the lower part of the body is one piece. A4 (complete burst): both endplates, the posterior wall and the anterior wall are broken (Vaccaro 2013). The posterior-wall fragment comes from the upper posterior body, is about half the body height and a third to half of its width, and lies tilted in the canal (Guerra 1984, Zhang 2018).</li>
+      <li>Fragments: rim fragments hang on annulus and ALL and follow the restored length. The posterior-wall fragment hangs on the posterior annulus fibres and, less so, on the PLL (Fredrickson 1992). Length does most of the indirect reduction, restored lordosis adds to it, and it stays incomplete: about 70% of the encroachment at best (Harrington 1993, Zou 1993). Central endplate fragments have no soft-tissue attachment and stay impacted, which leaves the void that the load-sharing score warns about. Use <b>Section</b> to look inside.</li>
       <li>Tissue behaviour is a didactic rule set, not a finite-element simulation. Implants are generic archetypes, not products of a manufacturer.</li>
     </ul>
+    <h3>Numbers and where they come from</h3>
+    <ul>
+      <li><b>[Literature]</b> Indirect reduction clears at most 71% of the canal encroachment: 31% (SD 20) canal compromise fell to 9% (SD 8) with the best of three techniques in six human specimens with L1 burst fractures (Zou 1993).</li>
+      <li><b>[Literature]</b> Below about 35% canal occlusion the PLL exerts no anterior force on the fragment; distraction is the governing factor (Harrington 1993). The model therefore ties the fragment to restored length first.</li>
+      <li><b>[Literature]</b> Intact extension at T12–L1 is 3.9° ± 1.4 at 7.5 Nm (Oxland 1992). The extension stop of the model, 10° over two segments, corresponds to mean plus one standard deviation.</li>
+      <li><b>[Literature]</b> After a burst fracture the flexion/extension range is 202% and the neutral zone 670% of the intact values (Panjabi 1994). This is why the first part of every correction needs little force in the model.</li>
+      <li><b>[Didactic assumption]</b> Shape of the force curve, share of lordosis in the indirect reduction (20%), what is left with torn ligaments (12%), disc opening limits, tilt of the wall fragment, displacement of the rim fragments, all injury presets and the target corridors (kyphosis ± 5°, heights, canal ≥ 85%).</li>
+    </ul>
     <h3>Anatomy</h3>
-    <p>The vertebrae T11–L3 are real surface models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). They were modified for this simulator: put into a local frame, smoothed, L2 normalised to parallel endplates, L3 re-positioned under it, L1 fractured into fragments. Pedicle position, canal diameter, disc heights and body dimensions used by the mechanics are measured on these surfaces. Screw diameters (4.5 to 6 mm) are chosen to fit the pedicles of this specimen. Discs, ligaments and dural sac are generated between them; ribs are not shown.</p>
+    <p>The vertebrae T11–L3 are real surface models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). They were modified for this simulator: put into a local frame, smoothed, L2 normalised to parallel endplates, L3 re-positioned under it, L1 fractured into fragments with generated fracture surfaces. Pedicle position, canal diameter, disc heights and body dimensions used by the mechanics are measured on these surfaces. Screw diameters (4.5 to 6 mm) are chosen to fit the pedicles of this specimen. Discs, ligaments and dural sac are generated between them; ribs are not shown.</p>
     <h3>Use on an iPad, also offline</h3>
     <p id="pwaState">This copy runs from a single file or a preview. The installable offline version is at <a href="https://langsiegmund-pixel.github.io/spine-simulators/reduction/" target="_blank" rel="noopener">langsiegmund-pixel.github.io/spine-simulators/reduction</a>: open it in Safari, then Share and Add to Home Screen.</p>
     <div class="install" id="pwaHow" hidden><b>Install once, then use without internet</b>
@@ -402,6 +411,14 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
     <h3>Sources</h3>
     <ul>
       <li>AO Surgery Reference, thoracolumbar trauma, A4: <a href="https://surgeryreference.aofoundation.org/spine/trauma/thoracolumbar/a4/posterior-short-segment-fixation-with-pedicle-screws" target="_blank" rel="noopener">short segment fixation with pedicle screws</a>, <a href="https://surgeryreference.aofoundation.org/spine/trauma/thoracolumbar/a4/posterior-short-segment-fixation-with-intermediate-screws" target="_blank" rel="noopener">with intermediate screws</a>, <a href="https://surgeryreference.aofoundation.org/spine/trauma/thoracolumbar/a4/posterior-short-segment-fixation-with-schanz-pins" target="_blank" rel="noopener">with Schanz pins</a>.</li>
+      <li>Vaccaro AR, Oner C, Kepler CK, et al. AOSpine thoracolumbar spine injury classification system: fracture description, neurological status, and key modifiers. Spine 2013;38(23):2028–2037. PMID 23970107. <a href="https://doi.org/10.1097/BRS.0b013e3182a8a381" target="_blank" rel="noopener">doi:10.1097/BRS.0b013e3182a8a381</a></li>
+      <li>Guerra J, Garfin SR, Resnick D. Vertebral burst fractures: CT analysis of the retropulsed fragment. Radiology 1984;153(3):769–772. PMID 6494475. <a href="https://doi.org/10.1148/radiology.153.3.6494475" target="_blank" rel="noopener">doi:10.1148/radiology.153.3.6494475</a></li>
+      <li>Zhang X, Li S, Zhao X, Christiansen BA, Chen J, Fan S, Zhao F. The mechanism of thoracolumbar burst fracture may be related to the basivertebral foramen. Spine J 2018;18(3):472–481. PMID 28823938. <a href="https://doi.org/10.1016/j.spinee.2017.08.237" target="_blank" rel="noopener">doi:10.1016/j.spinee.2017.08.237</a></li>
+      <li>Fredrickson BE, Edwards WT, Rauschning W, Bayley JC, Yuan HA. Vertebral burst fractures: an experimental, morphologic, and radiographic study. Spine 1992;17(9):1012–1021. PMID 1411751. <a href="https://doi.org/10.1097/00007632-199209000-00002" target="_blank" rel="noopener">doi:10.1097/00007632-199209000-00002</a></li>
+      <li>Harrington RM, Budorick T, Hoyt J, Anderson PA, Tencer AF. Biomechanics of indirect reduction of bone retropulsed into the spinal canal in vertebral fracture. Spine 1993;18(6):692–699. PMID 8516696. <a href="https://doi.org/10.1097/00007632-199305000-00003" target="_blank" rel="noopener">doi:10.1097/00007632-199305000-00003</a></li>
+      <li>Zou D, Yoo JU, Edwards WT, Donovan DM, Chang KW, Bayley JC, Fredrickson BE, Yuan HA. Mechanics of anatomic reduction of thoracolumbar burst fractures. Comparison of distraction versus distraction plus lordosis, in the anatomic reduction of the thoracolumbar burst fracture. Spine 1993;18(2):195–203. PMID 8441934.</li>
+      <li>Oxland TR, Lin RM, Panjabi MM. Three-dimensional mechanical properties of the thoracolumbar junction. J Orthop Res 1992;10(4):573–580. PMID 1613631. <a href="https://doi.org/10.1002/jor.1100100412" target="_blank" rel="noopener">doi:10.1002/jor.1100100412</a></li>
+      <li>Panjabi MM, Oxland TR, Lin RM, McGowen TW. Thoracolumbar burst fracture. A biomechanical investigation of its multidirectional flexibility. Spine 1994;19(5):578–585. PMID 8184353.</li>
       <li>Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K. BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Res 2009;37(Database issue):D782–D785. PMID 18835852. <a href="https://doi.org/10.1093/nar/gkn613" target="_blank" rel="noopener">doi:10.1093/nar/gkn613</a></li>
       <li>McCormack T, Karaikovic E, Gaines RW. The load sharing classification of spine fractures. Spine 1994;19(15):1741–1744. PMID 7973969. <a href="https://doi.org/10.1097/00007632-199408000-00014" target="_blank" rel="noopener">doi:10.1097/00007632-199408000-00014</a></li>
       <li>Stam WT, Deunk J, Elzinga MJ, Bloemers FW, Giannakopoulos GF. The predictive value of the load sharing classification concerning sagittal collapse and posterior instrumentation failure: a systematic literature review. Global Spine J 2020;10(4):486–492. PMID 32435570. <a href="https://doi.org/10.1177/2192568219856581" target="_blank" rel="noopener">doi:10.1177/2192568219856581</a></li>
@@ -415,7 +432,7 @@ ul.pts { margin: 0; padding-left: 17px; font-size: 12.5px; display: flex; flex-d
 </div>
 <div id="errbar" hidden></div>
 
-<script>window.__VERSION="3.2.1";(function(){
+<script>window.__VERSION="3.3.0";(function(){
 var bar=document.getElementById("errbar");
 if(bar)bar.addEventListener("click",function(){bar.hidden=true;});
 window.__diag={errors:0,foreign:0,last:""};
@@ -487,14 +504,27 @@ var MECH = (function () {
     archDrop: 0.65  // share of the posterior-wall shortening that the pedicles / arch of the index follow
   };
 
-  /* ---- soft-tissue response (didactic rule set) ----
-     Force -> travel follows a stiffening curve: much movement early, less and less for the same extra force. */
+  /* ---- soft-tissue response (didactic rule set with literature anchors) ----
+     Force -> travel follows a stiffening curve: much movement early, less and less for the same extra force.
+     [Literature] = number taken from the cited abstract; [didactic] = teaching assumption. */
   var TISS = {
-    c: 8,           // shape of the curve: travel = ln(1 + c*force) / ln(1 + c)
-    lord: 10,       // bisegmental lordosis (deg) at which ALL and facets stop further extension
-    over: 2.0,      // most the discs open beyond the restored posterior wall with an intact PLL (mm)
-    overTorn: 3.2,  // ...with a disrupted PLL (no posterior check-rein)
-    schanzOver: 6   // lordosis (deg) beyond neutral that levering the pins can reach
+    c: 8,           // shape of the curve: travel = ln(1 + c*force) / ln(1 + c) [didactic]. Direction supported by Panjabi 1994:
+                    // after a burst fracture the neutral zone in flexion/extension is 670 % of intact, the range of motion 202 %
+    lord: 10,       // bisegmental lordosis (deg) at which ALL and facets stop further extension [didactic, anchored]: intact
+                    // extension at T12-L1 is 3.9 +/- 1.4 deg at 7.5 Nm (Oxland 1992); mean + 1 SD for two segments = 10.6 deg
+    over: 2.0,      // most the discs open beyond the restored posterior wall with intact posterior ligaments (mm) [didactic]
+    overTorn: 3.2,  // ...with disrupted posterior ligaments (no posterior check-rein) [didactic]
+    schanzOver: 6   // lordosis (deg) beyond neutral that levering the pins can reach [didactic]
+  };
+  /* ---- indirect reduction of the posterior-wall fragment (ligamentotaxis) ----
+     The fragment hangs on the posterior annulus fibres and, less so, on the PLL (Fredrickson 1992). Length does most of the work
+     (Harrington 1993: distraction is the governing factor); restored lordosis adds to it (Zou 1993: best canal clearance when
+     distraction AND lordosis are restored). It stays incomplete: the best technique left 9 % (SD 8) canal compromise of 31 % (SD 20). */
+  var LIG = {
+    max: 0.71,        // share of the encroachment that indirect reduction can clear: 1 - 9/31 [Literature: Zou 1993]
+    lordShare: 0.20,  // part of that effect that needs restored lordosis [didactic]
+    pllMinOcc: 0.35,  // below this canal occlusion the PLL exerts no anterior force on the fragment [Literature: Harrington 1993]
+    torn: 0.12        // what is left of the effect when the posterior ligaments are disrupted [didactic]
   };
   function sat(e) { e = clamp(e, 0, 1); return Math.log(1 + TISS.c * e) / Math.log(1 + TISS.c); }
   function resistance(e) { e = clamp(e, 0, 1); return (1 + TISS.c * e) / (1 + TISS.c); }   // relative stiffness felt at force e
@@ -504,7 +534,7 @@ var MECH = (function () {
      w1/w2: share of each segment's angle carried by the wedged body (fractured endplate) vs the disc. */
   var INJ = {
     a3: { label: "A3 · incomplete burst", thc0: 18, thk0: 2, post: 0.90, w1: 0.72, w2: 0, r0: 5.5, comm: 0.40, pll: true, lsc: [2, 2] },
-    a4: { label: "A4 · complete burst", thc0: 20, thk0: 6, post: 0.80, w1: 0.60, w2: 0.60, r0: 9.0, comm: 0.80, pll: true, lsc: [3, 3] },
+    a4: { label: "A4 · complete burst", thc0: 20, thk0: 6, post: 0.80, w1: 0.60, w2: 0.60, r0: 8.0, comm: 0.80, pll: true, lsc: [3, 3] },
     pll: { label: "A4 · PLL disrupted", thc0: 18, thk0: 5, post: 0.82, w1: 0.60, w2: 0.60, r0: 8.0, comm: 0.65, pll: false, lsc: [3, 3] }
   };
 
@@ -705,7 +735,8 @@ var MECH = (function () {
     var kappa = (q.thc + q.thk) / DEG;
     var pwFrac = need > 0 ? clamp((q.hp - hp0) / need, 0, 1) : 1;
     var lordFrac = clamp((kappaInj - kappa) / kappaInj, 0, 1.4);
-    var fragEff = Math.pow(pwFrac, 0.85) * (inj.pll ? 1 : 0.12);
+    var taxis = Math.pow(pwFrac, 0.85) * (1 - LIG.lordShare + LIG.lordShare * clamp(lordFrac, 0, 1));   // 0..1: how far the ligaments are back to length and line
+    var fragEff = LIG.max * taxis * (inj.pll ? 1 : LIG.torn), indirect = fragEff;
     var push = o.pushRisk * 0.22 * (1 - pwFrac);                // levering over a fractured posterior wall
     var lam = !!S.lam, imp = lam ? clamp(S.V, 0, 1) : 0;
     if (lam) { fragEff = Math.max(fragEff, 0.04 + 0.92 * imp); push = push * (1 - imp); }
@@ -733,6 +764,7 @@ var MECH = (function () {
       hp: 100 * q.hp / h0, hp0: 100 * hp0 / h0,
       canal: 100 * (1 - retro / AN.canal), canal0: 100 * (1 - inj.r0 / AN.canal),
       needMm: need, pwFrac: pwFrac, haFrac: haFrac, lordFrac: lordFrac, tension: pwFrac * (inj.pll ? 1 : 0.12),
+      taxis: taxis, indirect: indirect, pllActs: inj.pll && retro / AN.canal > LIG.pllMinOcc, occ: retro / AN.canal,
       lsc: lsc, lscParts: [inj.lsc[0], inj.lsc[1], lscCorr], voidFrac: voidFrac,
       supportNeeded: supportNeeded, supported: supported, corpectomy: corpectomy,
       rodBend: k * P.Lc / DEG, span: P.Lc, frag: F
@@ -761,8 +793,9 @@ var MECH = (function () {
       if (S.tech === 2 && !S.cwash && o.J > 3) say("warn", "Levering the pins with free clamps hinges on the <b>fractured posterior wall</b> and drives the fragment back into the canal. Add <b>C-washers</b> to move the centre of rotation to the rod.");
       if (S.tech === 2 && S.cwash && o.cor === "rod" && !o.blocked) say("good", "Clamps rest on the C-washers: rotation now runs about the <b>rod</b>, the posterior wall opens instead of being compressed.");
       if (S.tech === 2 && o.J > 3 && !S.nuts) say("info", "Tighten the <b>nuts</b> to fix the pin angle before you distract.");
-      if (!inj.pll && retro > 3.2 && !lam && !corpectomy) say("warn", "PLL disrupted — the fragment does not follow distraction. Ligamentotaxis fails here; decompress directly (<b>laminectomy + ventral impaction</b>) or from anterior.");
-      if (inj.pll && pwFrac > 0.6 && retro < 0.35 * inj.r0) say("good", "Ligamentotaxis: the tensioned PLL has drawn the posterior-wall fragment out of the canal.");
+      if (!inj.pll && retro > 3.2 && !lam && !corpectomy) say("warn", "Posterior annulus and PLL disrupted: the fragment does not follow distraction. Ligamentotaxis fails here; decompress directly (<b>laminectomy + ventral impaction</b>) or from anterior.");
+      if (inj.pll && !lam && !corpectomy && lordFrac > 0.6 && pwFrac < 0.3) say("info", "Alignment is back, but the posterior wall is still short: the posterior annulus and the PLL are slack and the fragment stays where it is. <b>Length</b> is what tensions them (Harrington 1993).");
+      if (inj.pll && !lam && !corpectomy && pwFrac > 0.6 && indirect > 0.55) say("good", "Ligamentotaxis: the tensioned posterior annulus and PLL have drawn the posterior-wall fragment forward, about " + Math.round(100 * indirect) + "% of the encroachment is cleared. A remainder is typical of indirect reduction (Zou 1993)" + (M.canal >= 85 ? "." : "; if it matters, clear it directly."));
       if (haFrac > 0.55 && !corpectomy && !supported) say("info", "Rim fragments have followed the annulus and ALL. The <b>central endplate fragments</b> have no soft-tissue attachment — they stay impacted and leave a void under the restored endplate.");
       if (lam && imp > 0.2) say("good", "Fragment impacted ventrally through the laminectomy — canal cleared directly.");
       if (corpectomy) say("good", "Corpectomy removes the retropulsed fragment — anterior decompression.");
@@ -777,7 +810,7 @@ var MECH = (function () {
 
   return { AN: AN, INJ: INJ, DEG: DEG, pose: pose, solve: solve, evaluate: evaluate, bodyShape: bodyShape, screwLocal: screwLocal,
     kindsOf: kindsOf, couplingAt: couplingAt, dorsalOffset: dorsalOffset, clamp: clamp, lerp: lerp, wrap: wrap, rot: rot,
-    TISS: TISS, sat: sat, resistance: resistance, archDy: archDy };
+    TISS: TISS, LIG: LIG, sat: sat, resistance: resistance, archDy: archDy };
 })();
 if (typeof module !== "undefined") module.exports = MECH;
 
@@ -791,7 +824,7 @@ var VIEW = (function () {
   "use strict";
   var T = THREE, AN = MECH.AN, DEG = Math.PI / 180, PI = Math.PI;
   var LV = ANAT.lv, IDX = 2;                                               // T11, T12, L1 (index), L2, L3
-  var ROD_R = 2.9, ROD_LEN = 108, VB = 0.46;                               // VB: height fraction below which an A3 body is intact
+  var ROD_R = 2.9, ROD_LEN = 108, VB = 0.46, WALL_TILT = 0.028;            // WALL_TILT: rad of tilt per mm of retropulsion [didactic assumption]                               // VB: height fraction below which an A3 body is intact
   var X_TIP = -AN.D * AN.xTipF;
   function zAt(lv, x) { var p = AN.ped[lv]; return p.z + (x - p.x) * Math.tan(p.conv * DEG); }   // screw axis runs through the pedicle, converging towards the midline
   var Z_HEAD = { c: zAt("c", AN.xHead.c), i: zAt("i", AN.xHead.i), k: zAt("k", AN.xHead.k) };
@@ -902,71 +935,152 @@ var VIEW = (function () {
     return l(l(l(h(xi, yi, zi), h(xi + 1, yi, zi), u), l(h(xi, yi + 1, zi), h(xi + 1, yi + 1, zi), u), v),
              l(l(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), u), l(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), u), v), w);
   }
-  /* seeds in body coordinates: u = 0 posterior wall .. 1 anterior wall, v = 0 inferior .. 1 superior endplate, w = -1 right .. 1 left */
+  /* Seeds in body coordinates: u = 0 posterior wall .. 1 anterior wall, v = 0 inferior .. 1 superior endplate, w = -1 right .. 1 left,
+     t = relative size. The pattern is generic, not a copy of one patient: a posterior-wall fragment from the upper posterior body
+     (about half the body height, a third to half of its width; Guerra 1984, Zhang 2018), rim fragments that hang on annulus and ALL,
+     and impacted central endplate fragments. Deliberately asymmetric; in a complete burst the inferior endplate breaks into fewer,
+     larger pieces along a roughly sagittal line (Guerra 1984). */
   var SEED_UP = [
-    ["wall", 0.07, 0.76, 0.0], ["rimPost", 0.20, 0.76, -0.84], ["rimPost", 0.20, 0.76, 0.84],
-    ["rimLat", 0.60, 0.76, -0.94], ["rimLat", 0.60, 0.76, 0.94], ["rimAnt", 0.96, 0.74, -0.42], ["rimAnt", 0.96, 0.74, 0.42],
-    ["central", 0.67, 1.02, -0.10], ["central", 0.37, 1.02, 0.12]
+    ["wall", 0.06, 0.80, 0.06, 1.12], ["rimPost", 0.20, 0.78, -0.88, 1.0], ["rimPost", 0.22, 0.78, 0.90, 1.0],
+    ["rimLat", 0.62, 0.76, -0.95, 1.05], ["rimLat", 0.50, 0.76, 0.96, 0.95], ["rimAnt", 0.98, 0.74, -0.34, 1.22], ["rimAnt", 0.93, 0.74, 0.66, 0.90],
+    ["central", 0.70, 1.02, -0.16, 1.0], ["central", 0.40, 1.02, 0.24, 1.08], ["central", 0.58, 1.02, 0.52, 0.80]
   ];
+  var SEED_DN = [
+    ["wall", 0.07, 0.22, -0.08, 1.0], ["rimPost", 0.22, 0.22, -0.90, 1.0], ["rimPost", 0.20, 0.22, 0.88, 1.0],
+    ["rimLat", 0.56, 0.24, 0.95, 1.10], ["rimLat", 0.66, 0.24, -0.95, 1.0], ["rimAnt", 0.96, 0.26, 0.20, 1.30],
+    ["central", 0.55, -0.02, -0.12, 1.15], ["central", 0.36, -0.02, 0.30, 0.90]
+  ];
+  var COL_FX = { cortex: [0.975, 0.945, 0.860], canc: [0.905, 0.585, 0.520], deep: [0.560, 0.190, 0.160], core: [0.690, 0.300, 0.250] };
   function buildFragments(kind) {
-    var full = kind !== "a3", fr = [], i, s, D = AN.D, h0 = AN.h0, hw = LV[IDX].W / 2, R = rng(full ? 41 : 17);
-    if (!full) fr.push({ type: "base", up: true, sx: -D / 2, sy: h0 * 0.2, sz: 0 });
-    for (i = 0; i < SEED_UP.length; i++) { s = SEED_UP[i]; fr.push({ type: s[0], up: true, sx: -s[1] * D, sy: s[2] * h0, sz: s[3] * hw }); }
-    if (full) for (i = 0; i < SEED_UP.length; i++) { s = SEED_UP[i]; fr.push({ type: s[0], up: false, sx: -(s[1] + (s[0] === "central" ? 0.03 : 0)) * D, sy: (1 - s[2]) * h0, sz: -s[3] * hw * 0.96 }); }
+    var B = ix.base, full = kind !== "a3", fr = [], i, s, D = AN.D, h0 = AN.h0, hw = LV[IDX].W / 2, R = rng(full ? 41 : 17), n0 = B.n, p0 = B.p0, be0 = B.beta;
+    if (!full) fr.push({ type: "base", up: true, sx: -D / 2, sy: h0 * 0.2, sz: 0, t: 1 });
+    for (i = 0; i < SEED_UP.length; i++) { s = SEED_UP[i]; fr.push({ type: s[0], up: true, sx: -s[1] * D, sy: s[2] * h0, sz: s[3] * hw, t: s[4] }); }
+    if (full) for (i = 0; i < SEED_DN.length; i++) { s = SEED_DN[i]; fr.push({ type: s[0], up: false, sx: -s[1] * D, sy: s[2] * h0, sz: s[3] * hw, t: s[4] }); }
     for (i = 0; i < fr.length; i++) { fr[i].r1 = R(); fr[i].r2 = R(); fr[i].r3 = R(); fr[i].n = 0; fr[i].cx = fr[i].cy = fr[i].cz = 0; }
     /* assign every body vertex to its nearest seed, after warping space with noise so that the fracture lines run irregularly */
-    var p0 = ix.p0, n = ix.n, f, best, bd, x, y, z, wx, wy, wz, dx, dy, dz, d, v, vb, start = full ? 0 : 1;
-    for (i = 0; i < n; i++) {
-      if (ix.beta[i] <= 0) { ix.frag[i] = -1; continue; }
+    var frag = new Int16Array(n0), f, best, bd, x, y, z, wx, wy, wz, dx, dy, dz, d, vb, eq, start = full ? 0 : 1;
+    for (i = 0; i < n0; i++) {
+      if (be0[i] <= 0) { frag[i] = -1; continue; }
       x = p0[i * 3]; y = p0[i * 3 + 1]; z = p0[i * 3 + 2];
       wx = x + 2.6 * noise3(x * 0.11 + 3, y * 0.11, z * 0.11) + 0.9 * noise3(x * 0.34, y * 0.34 + 9, z * 0.34);
       wy = y + 2.4 * noise3(x * 0.11, y * 0.11 + 5, z * 0.11) + 0.8 * noise3(x * 0.34 + 4, y * 0.34, z * 0.34);
       wz = z + 2.6 * noise3(x * 0.11, y * 0.11, z * 0.11 + 7) + 0.9 * noise3(x * 0.34, y * 0.34, z * 0.34 + 2);
       if (!full) {                                                         // A3: oblique fracture plane, everything below stays one intact piece
         vb = VB + 0.05 * (x + D / 2) / (D / 2) + 0.012 * (wy - y);
-        if (wy / h0 < vb) { ix.frag[i] = 0; continue; }
-      }
+        if (wy / h0 < vb) { frag[i] = 0; continue; }
+      } else eq = h0 * (0.5 + 0.10 * noise3(x * 0.07, 1.7, z * 0.07) + 0.04 * z / hw + 0.13 * ((x + D / 2) / (D / 2)) * (z / hw));   // complete burst: an uneven, oblique split between the two halves
       best = start; bd = 1e9;
       for (f = start; f < fr.length; f++) {
-        if (full && fr[f].up !== (wy > h0 * (0.5 + 0.045 * noise3(x * 0.09, 1.7, z * 0.09)))) continue;   // horizontal split of a complete burst
-        dx = wx - fr[f].sx; dy = (wy - fr[f].sy) * 0.8; dz = wz - fr[f].sz; d = dx * dx + dy * dy + dz * dz;
+        if (full && fr[f].up !== (wy > eq)) continue;
+        dx = wx - fr[f].sx; dy = (wy - fr[f].sy) * 0.8; dz = wz - fr[f].sz; d = (dx * dx + dy * dy + dz * dz) / (fr[f].t * fr[f].t);
         if (d < bd) { bd = d; best = f; }
       }
-      ix.frag[i] = best;
+      frag[i] = best;
     }
-    for (i = 0; i < n; i++) { f = ix.frag[i]; if (f < 0) continue; fr[f].n++; fr[f].cx += p0[i * 3]; fr[f].cy += p0[i * 3 + 1]; fr[f].cz += p0[i * 3 + 2]; }
+    for (i = 0; i < n0; i++) { f = frag[i]; if (f < 0) continue; fr[f].n++; fr[f].cx += p0[i * 3]; fr[f].cy += p0[i * 3 + 1]; fr[f].cz += p0[i * 3 + 2]; }
     for (f = 0; f < fr.length; f++) {
       s = fr[f]; if (s.n) { s.cx /= s.n; s.cy /= s.n; s.cz /= s.n; }
       dx = s.cx + D / 2; dz = s.cz; d = Math.sqrt(dx * dx + dz * dz) || 1; s.rx = dx / d; s.rz = dz / d;      // radial direction in the axial plane
     }
-    ix.fr = fr; ix.full = full;
-    /* faces: body faces whose corners lie in different fragments become the fracture cleft (drawn as red cancellous bone) */
-    var F = ix.F, G = ix.G, a, b, c, order = [[], [], [], [], []], cleftV = new Uint8Array(n), fa, fb, fc;
-    for (i = 0; i < G.length; i++) {
+    var coreF = fr.length; fr.push({ type: "core", up: true, n: 0, cx: -D / 2, cy: h0 / 2, cz: 0, rx: 0, rz: 0, r1: 0, r2: 0, r3: 0 });
+    /* faces: a body face whose corners lie in different fragments is the gap between them and is not drawn */
+    var F = B.F, G = B.G, nF = G.length, a, b, c, fa, fb, fc, order = [[], [], [], [], [], []], kindF = new Uint8Array(nF), cleftV = new Uint8Array(n0);
+    for (i = 0; i < nF; i++) {
       a = F[i * 3]; b = F[i * 3 + 1]; c = F[i * 3 + 2]; d = G[i];
-      if (d === 0) { fa = ix.frag[a]; fb = ix.frag[b]; fc = ix.frag[c]; if (fa >= 0 && fb >= 0 && fc >= 0 && (fa !== fb || fb !== fc)) { d = 1; cleftV[a] = cleftV[b] = cleftV[c] = 1; } }
+      if (d === 0) {
+        fa = frag[a]; fb = frag[b]; fc = frag[c];
+        if (fa >= 0 && fb >= 0 && fc >= 0) {
+          if (fa === fb && fb === fc) kindF[i] = 1;
+          else if (be0[a] > 0.3 && be0[b] > 0.3 && be0[c] > 0.3) { kindF[i] = 2; cleftV[a] = cleftV[b] = cleftV[c] = 1; continue; }   // (towards the pedicles the body merges with the rigid arch: no gap there)
+        }
+      }
       order[d].push(a, b, c);
     }
-    var idx = ix.geom.index.array, k = 0, gi; ix.geom.clearGroups();
-    for (gi = 0; gi < 5; gi++) { ix.geom.addGroup(k, order[gi].length, gi); for (i = 0; i < order[gi].length; i++) idx[k++] = order[gi][i]; }
-    ix.geom.index.needsUpdate = true; ix.cleftV = cleftV; ix.bodyF = new Uint32Array(order[0].concat(order[1]));
-    /* one ring of neighbours around the cleft gets a haemorrhagic tint */
-    var near = new Uint8Array(n);
+    /* extra vertices: fracture surfaces (three rings per fragment edge) and a cancellous core that closes the view into the gaps */
+    var xP = [], xBeta = [], xFrag = [], xRole = [], nx = n0;
+    function addV(px, py, pz, bt, fg, role) { xP.push(px, py, pz); xBeta.push(bt); xFrag.push(fg); xRole.push(role); return nx++; }
+    var emap = new Map(), key, lst, e, u, w, other, j;
+    function ekey(p, q) { return p < q ? p * 4194304 + q : q * 4194304 + p; }
+    for (i = 0; i < nF; i++) { if (G[i] !== 0) continue; for (e = 0; e < 3; e++) { key = ekey(F[i * 3 + e], F[i * 3 + (e + 1) % 3]); lst = emap.get(key); if (lst) lst.push(i); else emap.set(key, [i]); } }
+    var ring = new Int32Array(n0), q0 = [0, 0, 0], q1 = [0, 0, 0];
+    for (i = 0; i < n0; i++) ring[i] = -1;
+    function inward(sf, v, depth, out) {                                   // a point `depth` (0..1 of the way, or mm if > 1) from surface vertex v into its fragment
+      var px = p0[v * 3], py = p0[v * 3 + 1], pz = p0[v * 3 + 2], kx, ky, kz, l;
+      if (sf.type === "central") { kx = px + (-D / 2 - px) * 0.25; ky = py + (sf.up ? -1 : 1) * 9; kz = pz * 0.75; }
+      else if (sf.type === "wall") { kx = -D * 0.40; ky = sf.cy; kz = sf.cz * 0.5 + pz * 0.25; }
+      else { kx = -D / 2; ky = sf.type === "base" ? h0 * 0.14 : sf.up ? h0 * 0.62 : h0 * 0.38; kz = 0; }
+      kx -= px; ky -= py; kz -= pz; l = Math.sqrt(kx * kx + ky * ky + kz * kz) || 1;
+      if (depth > 1) depth = Math.min(0.9, depth / l);
+      out[0] = px + kx * depth; out[1] = py + ky * depth; out[2] = pz + kz * depth;
+    }
+    function ringOf(v, sf, fg) {
+      if (ring[v] >= 0) return ring[v];
+      var dp = (sf.type === "central" ? 0.62 : sf.type === "base" ? 0.34 : 0.46) * (0.82 + 0.36 * (0.5 + 0.5 * noise3(p0[v * 3] * 0.21, p0[v * 3 + 1] * 0.21, p0[v * 3 + 2] * 0.21)));
+      inward(sf, v, 1.35, q0); inward(sf, v, dp, q1);
+      var r = addV(p0[v * 3], p0[v * 3 + 1], p0[v * 3 + 2], be0[v], fg, 1); addV(q0[0], q0[1], q0[2], be0[v], fg, 2); addV(q1[0], q1[1], q1[2], be0[v], fg, 3);
+      ring[v] = r; return r;
+    }
+    for (i = 0; i < nF; i++) {
+      if (kindF[i] !== 1) continue; f = frag[F[i * 3]]; s = fr[f];
+      for (e = 0; e < 3; e++) {
+        u = F[i * 3 + e]; w = F[i * 3 + (e + 1) % 3]; lst = emap.get(ekey(u, w)); other = lst.length === 2 ? (lst[0] === i ? lst[1] : lst[0]) : -1;
+        if (other < 0 || kindF[other] !== 2) continue;
+        a = ringOf(u, s, f); b = ringOf(w, s, f);
+        for (j = 0; j < 2; j++) order[1].push(a + j, a + j + 1, b + j, b + j, a + j + 1, b + j + 1);
+      }
+    }
+    /* floor of every gap: joins the deep edges of the neighbouring fragments, so that no view passes through the body */
+    for (i = 0; i < nF; i++) {
+      if (kindF[i] !== 2) continue; a = F[i * 3]; b = F[i * 3 + 1]; c = F[i * 3 + 2];
+      order[5].push(ringOf(a, fr[frag[a]], frag[a]) + 2, ringOf(b, fr[frag[b]], frag[b]) + 2, ringOf(c, fr[frag[c]], frag[c]) + 2);
+    }
+    var core = new Int32Array(n0), N0 = B.N, cf;
+    for (i = 0; i < n0; i++) core[i] = -1;
+    function coreOf(v) {
+      if (core[v] >= 0) return core[v];
+      var px = p0[v * 3] - 2.9 * N0[v * 3], py = p0[v * 3 + 1] - 2.9 * N0[v * 3 + 1], pz = p0[v * 3 + 2] - 2.9 * N0[v * 3 + 2];
+      cf = frag[v] >= 0 && fr[frag[v]].type === "central" ? frag[v] : coreF;
+      core[v] = addV(px + (-D / 2 - px) * 0.06, py, pz * 0.94, be0[v], cf, 4); return core[v];
+    }
+    for (i = 0; i < nF; i++) {
+      if (G[i] !== 0) continue; a = F[i * 3]; b = F[i * 3 + 1]; c = F[i * 3 + 2];
+      if (be0[a] < 0.12 || be0[b] < 0.12 || be0[c] < 0.12) continue;
+      order[5].push(coreOf(a), coreOf(b), coreOf(c));
+    }
+    /* one ring of neighbours around a gap gets a haemorrhagic tint */
+    var near = new Uint8Array(nx);
     for (i = 0; i < order[0].length; i += 3) { a = order[0][i]; b = order[0][i + 1]; c = order[0][i + 2]; if (cleftV[a] || cleftV[b] || cleftV[c]) near[a] = near[b] = near[c] = 1; }
-    ix.near = near; paintIndex();
+    /* assemble the geometry for this fracture pattern */
+    var P = new Float32Array(nx * 3), beta = new Float32Array(nx), fg2 = new Int16Array(nx), role = new Uint8Array(nx), FL = new Uint8Array(nx), cl = new Uint8Array(nx);
+    P.set(p0); beta.set(be0); fg2.set(frag); FL.set(B.FL); cl.set(cleftV);
+    for (i = n0; i < nx; i++) { j = i - n0; P[i * 3] = xP[j * 3]; P[i * 3 + 1] = xP[j * 3 + 1]; P[i * 3 + 2] = xP[j * 3 + 2]; beta[i] = xBeta[j]; fg2[i] = xFrag[j]; role[i] = xRole[j]; }
+    var tot = 0, gi, k = 0; for (gi = 0; gi < 6; gi++) tot += order[gi].length;
+    var idx = nx > 65535 ? new Uint32Array(tot) : new Uint16Array(tot), g = new T.BufferGeometry();
+    for (gi = 0; gi < 6; gi++) { g.addGroup(k, order[gi].length, gi); for (i = 0; i < order[gi].length; i++) idx[k++] = order[gi][i]; }
+    g.setAttribute("position", new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute("color", new T.BufferAttribute(new Float32Array(nx * 3), 3));
+    g.setIndex(new T.BufferAttribute(idx, 1)); g.computeVertexNormals(); g.boundingSphere = new T.Sphere(new T.Vector3(0, 12, 0), 70);
+    if (ix.geom) ix.geom.dispose();
+    ix.geom = g; verts[IDX].body.geometry = g; verts[IDX].out.geometry = g;
+    ix.n = nx; ix.p0 = P; ix.beta = beta; ix.frag = fg2; ix.FL = FL; ix.role = role; ix.cleftV = cl; ix.near = near; ix.acc = null;
+    ix.fr = fr; ix.full = full; ix.bodyF = new Uint32Array(order[0].concat(order[1], order[5]));
+    paintIndex();
   }
   function paintIndex() {
-    var col = ix.geom.attributes.color.array, n = ix.n, i, f, t, c, k, bone = lin(COL.bone), cart = lin(COL.cart), cut = lin(COL.cut), haze = lin(COL.haze),
-      tint = { rimAnt: lin(COL.rim), rimLat: lin(COL.rim), rimPost: lin(COL.rim), wall: lin(COL.wall), central: lin(COL.central), base: bone }, full = ix.full, p0 = ix.p0, lamFx;
+    var col = ix.geom.attributes.color.array, n = ix.n, i, f, t, c, k, r, v, bone = lin(COL.bone), cart = lin(COL.cart), cut = lin(COL.cut), haze = lin(COL.haze),
+      tint = { rimAnt: lin(COL.rim), rimLat: lin(COL.rim), rimPost: lin(COL.rim), wall: lin(COL.wall), central: lin(COL.central), base: bone, core: bone }, full = ix.full, p0 = ix.p0, lamFx,
+      cortex = lin(COL_FX.cortex), canc = lin(COL_FX.canc), deep = lin(COL_FX.deep), coreC = lin(COL_FX.core);
     for (i = 0; i < n; i++) {
-      f = ix.frag[i]; k = ix.FL[i];
-      if (f < 0) {
+      f = ix.frag[i]; k = ix.FL[i]; r = ix.role[i];
+      if (r) {                                                             // fracture surface: cortex rim, cancellous bone, darker in the depth
+        v = 0.86 + 0.28 * (0.5 + 0.5 * noise3(p0[i * 3] * 0.9, p0[i * 3 + 1] * 0.9, p0[i * 3 + 2] * 0.9));
+        c = r === 1 ? cortex : r === 2 ? [canc[0] * v, canc[1] * v, canc[2] * v] : r === 3 ? [deep[0] * v, deep[1] * v, deep[2] * v] : [coreC[0] * v, coreC[1] * v, coreC[2] * v];
+      } else if (f < 0) {
         c = k & 2 ? cut : k & 1 ? cart : bone;
         lamFx = full && p0[i * 3] > 15.5 && p0[i * 3] < 23.5 && Math.abs(p0[i * 3 + 2] - 4.6 - 1.4 * noise3(p0[i * 3] * 0.2, p0[i * 3 + 1] * 0.2, 0)) < 0.62 && p0[i * 3 + 1] > 1 && p0[i * 3 + 1] < 24;   // vertical lamina split of a complete burst
         if (lamFx) c = lin(COL.crack);
       } else {
         c = opt.frags ? tint[ix.fr[f].type] : bone;
-        if (ix.near[i] && !ix.cleftV[i]) c = [c[0] * 0.55 + haze[0] * 0.45, c[1] * 0.55 + haze[1] * 0.45, c[2] * 0.55 + haze[2] * 0.45];
+        if (ix.near[i] && !ix.cleftV[i]) c = [c[0] * 0.72 + haze[0] * 0.28, c[1] * 0.72 + haze[1] * 0.28, c[2] * 0.72 + haze[2] * 0.28];
         t = ix.beta[i]; if (t < 1) c = [bone[0] + (c[0] - bone[0]) * t, bone[1] + (c[1] - bone[1]) * t, bone[2] + (c[2] - bone[2]) * t];
       }
       col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
@@ -983,7 +1097,7 @@ var VIEW = (function () {
   function updateIndex(P) {
     var inj = res.inj, h0 = AN.h0, hp0 = inj.post * h0, sh = shapeOf(P.hp, P.b1, P.b2), s0 = MECH.bodyShape(inj.thc0 * DEG, inj.thk0 * DEG, hp0, inj), shI = shapeOf(hp0, s0.b1, s0.b2);
     var haF = MECH.clamp((P.ha - s0.ha) / Math.max(0.01, h0 - s0.ha), 0, 1), pwF = h0 - hp0 > 0 ? MECH.clamp((P.hp - hp0) / (h0 - hp0), 0, 1) : 1;
-    var sev = ix.full ? 1 : 0.72, retro = cur.retro, key = [P.hp, P.b1, P.b2, retro, S.injury].map(function (v) { return typeof v === "number" ? v.toFixed(4) : v; }).join("|");
+    var sev = ix.full ? 1.3 : 0.78, retro = cur.retro, key = [P.hp, P.b1, P.b2, retro, S.injury].map(function (v) { return typeof v === "number" ? v.toFixed(4) : v; }).join("|");
     if (key === ix.key) return; ix.key = key;
     var fr = ix.fr, f, s, un, tau, i, sAnt = 0;
     for (f = 0; f < fr.length; f++) {
@@ -992,11 +1106,12 @@ var VIEW = (function () {
       if (s.type === "rimAnt" || s.type === "rimLat" || s.type === "rimPost") {
         un = 1 - 0.88 * (s.type === "rimAnt" ? haF : s.type === "rimLat" ? (haF + pwF) / 2 : pwF);       // how much of the displacement is left
         var sp = (s.type === "rimAnt" ? 3.0 : s.type === "rimLat" ? 2.4 : 1.1) * sev * (0.8 + 0.4 * s.r1) * un;
-        tau = (s.type === "rimAnt" ? 6.5 : s.type === "rimLat" ? 5 : 2.5) * DEG * sev * (0.7 + 0.6 * s.r2) * un * (s.up ? 1 : -1);
+        tau = (s.type === "rimAnt" ? 6.5 : s.type === "rimLat" ? 5 : 2.5) * DEG * sev * (0.7 + 0.6 * s.r2) * un * (s.up ? 1 : -0.45);
         s.dx = s.rx * sp; s.dz = s.rz * sp; s.wx = s.rz * tau; s.wz = -s.rx * tau; s.wy = (s.r3 - 0.5) * 5 * DEG * un;
+        s.dy = (s.r2 - 0.5) * 1.5 * sev * un;                                // step-off at the fracture lines
         if (s.type === "rimAnt") sAnt = Math.max(sAnt, sp);
       } else if (s.type === "wall") {
-        s.dx = retro * (s.up ? 1 : 0.82); s.wz = (s.up ? -1 : 1) * retro * 0.011;
+        s.dx = retro * (s.up ? 1 : 0.62); s.wz = (s.up ? -1 : 1) * retro * WALL_TILT; s.dy = (s.up ? -1 : 1) * retro * 0.07;   // retropulsed and tilted (Guerra 1984); the lower fragment of a complete burst less so
       } else if (s.type === "central") { s.central = true; s.dep = (ix.full ? 3.0 : 2.4) * (0.85 + 0.3 * s.r1); s.wx = (s.r2 - 0.5) * 7 * DEG; s.wz = (s.r3 - 0.5) * 7 * DEG; s.my = morphY(s.cx, s.cy, shI); }
     }
     ix.sAnt = sAnt; ix.haF = haF; ix.pwF = pwF;
@@ -1034,7 +1149,7 @@ var VIEW = (function () {
   /* how far the posterior-wall fragment stands into the canal at height y of the index (multiple of `retro`) */
   function fragEnv(y, hp, full) {
     function trap(a, b) { return sstep(a - 2.6, a + 0.4, y) * (1 - sstep(b - 0.4, b + 2.6, y)); }
-    return full ? Math.max(1.06 * trap(0.50 * hp, 0.98 * hp), 0.88 * trap(0.05 * hp, 0.50 * hp)) : 1.06 * trap(0.50 * hp, 0.98 * hp);
+    return full ? Math.max(1.12 * trap(0.50 * hp, 0.99 * hp), 0.66 * trap(0.05 * hp, 0.50 * hp)) : 1.12 * trap(0.50 * hp, 0.99 * hp);
   }
 
   function threadGeom(len, rMaj, rMin, pitch, tipLen) {
@@ -1091,7 +1206,7 @@ var VIEW = (function () {
     for (i = 0; i <= n; i++) {
       q = pts[Math.min(pts.length - 1, i)];
       for (j = 0; j <= m; j++) {
-        f = j / m * 2 - 1; zz = f * q.w;
+        f = j / m * 2 - 1; zz = (q.z || 0) + f * q.w;
         p[k] = q.x + curve * f * f; p[k + 1] = q.y; p[k + 2] = zz; col[k] = q.c[0]; col[k + 1] = q.c[1]; col[k + 2] = q.c[2]; k += 3;
       }
     }
@@ -1124,20 +1239,22 @@ var VIEW = (function () {
 
   /* ---------- materials ---------- */
   var U = { sec: { value: 0 } }, secMats = [], CLIP = [new T.Plane(new T.Vector3(0, 0, -1), 0)];
+  var CLIP_FX = [CLIP[0], new T.Plane(new T.Vector3(0, 0, 1), 1.5)];      // thin slab behind the cut: fracture surfaces show as lines on the cut face
   function ramp() {                                                        // soft two-step illustration shading
     var n = 64, d = new Uint8Array(n * 4), i, x, v;
     for (i = 0; i < n; i++) { x = i / (n - 1) * 2 - 1; v = 0.04 + 0.60 * sstep(-0.34, 0.22, x) + 0.36 * sstep(0.12, 0.86, x); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = Math.round(v * 255); d[i * 4 + 3] = 255; }
     var t = new T.DataTexture(d, n, 1, T.RGBAFormat); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t;
   }
   /* edge = darken towards the silhouette (airbrushed contour); cut = flat colour shown on back faces in the section view */
-  function dress(m, edge, cut) {
+  function dress(m, edge, cut, both) {
     var cc = new T.Color(cut == null ? 0xffffff : cut);
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uSec = U.sec; sh.uniforms.uCutCol = { value: cc };
       sh.fragmentShader = "uniform float uSec;\nuniform vec3 uCutCol;\n" + sh.fragmentShader.replace("#include <output_fragment>", "#include <output_fragment>\n" +
         (edge ? "float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));\ngl_FragColor.rgb *= mix(vec3(" + edge + "), vec3(1.0), smoothstep(0.03, 0.46, ndv));\n" : "") +
-        (cut != null ? "if (uSec > 0.5 && !gl_FrontFacing) gl_FragColor.rgb = uCutCol;\n" : ""));
+        (cut != null ? (both ? "if (uSec > 0.5) gl_FragColor.rgb = uCutCol;\n" : "if (uSec > 0.5 && !gl_FrontFacing) gl_FragColor.rgb = uCutCol;\n") : ""));
     };
+    m.customProgramCacheKey = function () { return "dress|" + edge + "|" + (cut != null) + "|" + !!both; };   // same source, different closures: without a key three.js would share one program
     m.userData.side0 = m.side; m.userData.cut = cut != null; secMats.push(m); return m;
   }
   function toon(hex, o) { var p = { color: hex, gradientMap: mats.ramp }, k; for (k in (o || {})) p[k] = o[k]; return new T.MeshToonMaterial(p); }
@@ -1151,7 +1268,8 @@ var VIEW = (function () {
     var EDGE = "0.80, 0.73, 0.58", CANC = 0xf0d9b4, CANC_FX = 0xe7a48f;
     mats.bone = dress(toon(0xffffff, { vertexColors: true }), EDGE, CANC);
     mats.boneIdx = dress(toon(0xffffff, { vertexColors: true }), EDGE, CANC_FX);
-    mats.cleft = dress(toon(hexOf(COL.crack), { side: T.DoubleSide }), "0.72, 0.62, 0.58", CANC_FX);
+    mats.cleft = dress(toon(0xffffff, { vertexColors: true, side: T.DoubleSide }), "0.80, 0.70, 0.64", 0x9a2f24, true);   // fracture surfaces
+    mats.core = dress(toon(0xffffff, { vertexColors: true, side: T.DoubleSide }), "0.74, 0.62, 0.58", CANC_FX, true);                         // cancellous core seen through the gaps
     mats.boneArch = dress(toon(0xffffff, { vertexColors: true }), EDGE, CANC);
     mats.boneRing = dress(toon(0xffffff, { vertexColors: true }), EDGE, CANC);
     mats.boneCap = dress(toon(0xffffff, { vertexColors: true }), null, CANC);
@@ -1187,7 +1305,7 @@ var VIEW = (function () {
     var on = opt.section, i, m;
     U.sec.value = on ? 1 : 0;
     for (i = 0; i < secMats.length; i++) {
-      m = secMats[i]; m.clippingPlanes = on ? CLIP : null;
+      m = secMats[i]; m.clippingPlanes = on ? (m === mats.cleft ? CLIP_FX : CLIP) : null;
       if (m.userData.cut) m.side = on ? T.DoubleSide : m.userData.side0;
       m.needsUpdate = true;
     }
@@ -1259,11 +1377,12 @@ var VIEW = (function () {
         paintStatic(g, m.FL); g.computeVertexNormals();
         body = mesh(g, mats.bone); out = new T.Mesh(g, mats.outline); grp.add(body, out);
       } else {
-        ix = { geom: g, n: n, p0: new Float32Array(m.P), F: m.F, G: m.G, FL: m.FL, beta: new Float32Array(n), frag: new Int16Array(n), key: "", kind: "", sAnt: 0 };
-        for (k = 0; k < n; k++) ix.beta[k] = 1 - sstep(0.5, 4.5, m.P[k * 3]);                       // 1 = body (deforms), 0 = arch (rigid)
-        g.computeVertexNormals(); g.boundingSphere = new T.Sphere(new T.Vector3(0, 12, 0), 70);
-        body = mesh(g, [mats.boneIdx, mats.cleft, mats.boneArch, mats.boneRing, mats.boneCap]);
-        out = new T.Mesh(g, [mats.outIdx, mats.outNone, mats.outline, mats.outRing, mats.outNone]);
+        var bt = new Float32Array(n);
+        for (k = 0; k < n; k++) bt[k] = 1 - sstep(0.5, 4.5, m.P[k * 3]);                             // 1 = body (deforms), 0 = arch (rigid)
+        ix = { base: { n: n, p0: new Float32Array(m.P), F: m.F, G: m.G, FL: new Uint8Array(m.FL), beta: bt, N: vnormals(m.P, m.F) }, geom: null, n: n, key: "", kind: "", sAnt: 0 };
+        g.dispose(); g = new T.BufferGeometry();                                                     // the real geometry is built per fracture pattern (buildFragments)
+        body = mesh(g, [mats.boneIdx, mats.cleft, mats.boneArch, mats.boneRing, mats.boneCap, mats.core]);
+        out = new T.Mesh(g, [mats.outIdx, mats.outNone, mats.outline, mats.outRing, mats.outNone, mats.outNone]);
         body.frustumCulled = out.frustumCulled = false; grp.add(body, out);
       }
       root.add(grp); verts.push({ lv: LV[i], g: grp, body: body, out: out });
@@ -1280,7 +1399,8 @@ var VIEW = (function () {
     }
     lig.all = new Ribbon(48, 6, mats.lig); lig.pllA = new Ribbon(40, 4, mats.pll); lig.pllB = new Ribbon(24, 4, mats.pll);
     lig.ssl = new Ribbon(28, 2, mats.lig);
-    root.add(lig.all.mesh, lig.pllA.mesh, lig.pllB.mesh, lig.ssl.mesh);
+    lig.anL = new Ribbon(10, 2, mats.pll); lig.anR = new Ribbon(10, 2, mats.pll);   // posterior annulus fibres to the wall fragment (Fredrickson 1992)
+    root.add(lig.all.mesh, lig.pllA.mesh, lig.pllB.mesh, lig.ssl.mesh, lig.anL.mesh, lig.anR.mesh);
     /* dural sac */
     var NL = 54, NS = 20, gd = new T.BufferGeometry(), di = [], l;
     gd.setAttribute("position", new T.BufferAttribute(new Float32Array((NL + 1) * (NS + 1) * 3), 3));
@@ -1508,6 +1628,15 @@ var VIEW = (function () {
       A[A.length - 1] = { x: A[A.length - 1].x + 1.4, y: A[A.length - 1].y, c: red, w: w * 0.7 }; B[0] = { x: B[0].x + 1.4, y: B[0].y, c: red, w: w * 0.7 };
       lig.pllA.set(resample(A, 40), 0.5); lig.pllB.set(resample(B, 24), 0.5); lig.pllB.mesh.visible = opt.lig;
     }
+    /* posterior annulus fibres: from the posterior-inferior rim of T12 obliquely down to the lateral margins of the wall fragment.
+       Slack and bowed while the segment is short, straight and vivid once length is restored. */
+    var aS = lin([0.87, 0.63, 0.30]), aT = lin([0.96, 0.47, 0.04]), ca = [aS[0] + (aT[0] - aS[0]) * tn, aS[1] + (aT[1] - aS[1]) * tn, aS[2] + (aT[2] - aS[2]) * tn];
+    var t12 = toRoot(1, LV[1].post[0] + 0.5, LV[1].botY + 0.8), yF = morphY(0, 0.95 * AN.h0, sh), xF = -glide + 0.5 + cur.retro * fragEnv(yF, hp, full), zA = LV[IDX].W * 0.5 * 0.29, sl = (1 - tn) * 1.3, side;
+    for (side = -1; side <= 1; side += 2) {
+      var ap = [], rb = side < 0 ? lig.anR : lig.anL, m2;
+      for (i = 0; i <= 10; i++) { f = i / 10; m2 = Math.sin(PI * f) * sl; ap.push({ x: t12.x + (xF - t12.x) * f + m2, y: t12.y + (yF - t12.y) * f, z: side * (zA + 1.2 * (1 - f)), c: torn && f > 0.55 ? red : ca, w: torn && f > 0.55 ? 0.01 : 2.6 - 0.6 * f }); }
+      rb.set(ap, 0.3); rb.mesh.visible = opt.lig && !res.M.corpectomy;
+    }
     var st = [];
     for (i = 0; i < 5; i++) {
       lv = LV[i];
@@ -1641,7 +1770,8 @@ var VIEW = (function () {
     /* corpectomy: index body + adjacent discs fade, cage spans the defect */
     var tr = corp || opt.xray, al = (corp ? 1 - 0.90 * cur.vent : 1) * (opt.xray ? 0.34 : 1);
     function setTr(m, t, op) { if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = op; m.depthWrite = !t; }
-    setTr(mats.boneIdx, tr, al); setTr(mats.cleft, tr, al);
+    setTr(mats.boneIdx, tr, al); setTr(mats.cleft, tr, al); setTr(mats.core, tr, al);
+    mats.cleft.visible = mats.core.visible = !opt.xray;                                // (in the section view only a thin slab of the fracture surfaces is drawn)
     mats.outIdx.visible = !corp && !opt.xray;
     setTr(mats.discInj, on, on ? 1 - 0.92 * cur.vent : 1); setTr(mats.discInj2, corp, corp ? 1 - 0.92 * cur.vent : 1);
     discs[1].m.material[0] = mats.discInj; discs[2].m.material[0] = full ? mats.discInj2 : mats.disc;
@@ -1787,7 +1917,7 @@ var APP = (function () {
   var INJ_TXT = {
     a3: { t: "A3 · incomplete burst", s: "One endplate and the posterior wall", n: "Superior endplate and cranial half of the posterior wall are fractured. The disc below is intact, the posterior ligament complex holds." },
     a4: { t: "A4 · complete burst", s: "Both endplates and the posterior wall", n: "Both endplates and the whole posterior wall are fractured, with marked comminution. Often a vertical lamina split from axial load; the tension band is intact." },
-    pll: { t: "A4 · PLL disrupted", s: "Fragment has lost its ligament attachment", n: "Complete burst in which the posterior longitudinal ligament is torn. The retropulsed fragment no longer follows distraction." }
+    pll: { t: "A4 · PLL disrupted", s: "Fragment has lost its ligament attachment", n: "Complete burst in which the posterior annulus and the posterior longitudinal ligament are torn. The retropulsed fragment no longer follows distraction." }
   };
   var S, R, demo = { token: 0, run: false }, panelKey = "", runs = [];
 
@@ -1994,15 +2124,15 @@ var APP = (function () {
     h += '<div class="card"><h3>Fragments · ligamentotaxis</h3><div class="frs">' +
       fr("rim", "Anterior and lateral rim", "on annulus and ALL", corp ? 0 : F.rimAnt, corp ? "removed" : pct(100 * F.rimAnt)) +
       fr("rim", "Posterior rim", "on annulus", corp ? 0 : F.rimPost, corp ? "removed" : pct(100 * F.rimPost)) +
-      fr("wall" + (torn ? " torn" : ""), "Posterior-wall fragment", torn ? "PLL torn" : "on PLL", corp ? 0 : F.wall, corp ? "removed" : pct(100 * F.wall)) +
+      fr("wall" + (torn ? " torn" : ""), "Posterior-wall fragment", torn ? "attachments torn" : "on posterior annulus + PLL", corp ? 0 : F.wall, corp ? "removed" : pct(100 * F.wall)) +
       fr("cen", "Central endplate", "no soft-tissue attachment", 0, corp ? "removed" : M.supported ? "bridged" : "stays") + '</div><p class="small">' +
-      (corp ? "Corpectomy: the comminuted body and its fragments are removed." : torn ? "PLL torn: distraction lengthens the segment, but the wall fragment is not pulled back." : M.pwFrac < 0.05 ? "Ligaments slack. Restoring length pulls every fragment that still hangs on annulus, ALL or PLL back into line." : "Ligaments under tension (" + Math.round(M.pwFrac * 100) + "% of the posterior length). Attached fragments follow; the central endplate cannot" + (M.voidFrac > 0.04 && !M.supported ? " — bone void " + Math.round(M.voidFrac * 100) + "% of the body height." : ".")) + "</p></div>";
+      (corp ? "Corpectomy: the comminuted body and its fragments are removed." : torn ? "Posterior annulus and PLL torn: distraction lengthens the segment, but the wall fragment is not pulled back." : M.pwFrac < 0.05 ? "Ligaments slack. Restoring length pulls every fragment that still hangs on annulus, ALL or PLL back into line." : "Ligaments under tension (" + Math.round(M.pwFrac * 100) + "% of the posterior length). Attached fragments follow, the wall fragment about " + Math.round(100 * MECH.LIG.max) + "% of the way at best (Zou 1993); the central endplate cannot" + (M.voidFrac > 0.04 && !M.supported ? " — bone void " + Math.round(M.voidFrac * 100) + "% of the body height." : ".")) + "</p></div>";
     h += '<div class="card"><h3>Force transmission</h3>' + txRows() + "</div>";
     tot = M.lsc >= 7 ? (M.supported ? "done" : "hi") : "";
     h += '<div class="card"><h3>Load sharing</h3><div class="lsc"><span class="pill">Comminution <b>' + M.lscParts[0] + '</b></span><span class="pill">Apposition <b>' + M.lscParts[1] + '</b></span><span class="pill">Correction <b>' + M.lscParts[2] + '</b></span><span class="pill tot ' + tot + '"><b>' + M.lsc + "</b> / 9</span></div><p class=\"small\">" +
       (M.supported ? "Anterior column reconstructed." : M.lsc >= 7 ? "7 or more: a short posterior construct alone is likely to fail. Plan anterior support." : "Below 7: the fractured body can share load with a short posterior construct.") + "</p></div>";
     h += '<div class="card"><h3>Coach</h3><div class="coach">' + coachList().map(function (w) { return '<div class="msg ' + w.level + '"><span>' + w.text + "</span></div>"; }).join("") + "</div></div>";
-    h += '<div class="card"><h3>Legend</h3><div class="legend"><span><i style="background:var(--bad)"></i>fracture line</span><span><i style="background:var(--f-rim)"></i>rim fragment</span><span><i style="background:var(--f-wall)"></i>wall fragment</span><span><i style="background:var(--f-cen)"></i>central fragment</span><span><i style="background:var(--teal)"></i>PLL</span><span><i style="background:#e8b0aa"></i>dural sac</span><span><i style="background:#b5d3de"></i>facet cartilage</span><span><i style="background:var(--brass)"></i>rod, Schanz pin</span><span><i style="background:#2f74c6"></i>set screw locked</span><span><i style="background:var(--accent)"></i>force, motion</span></div></div>';
+    h += '<div class="card"><h3>Legend</h3><div class="legend"><span><i style="background:var(--bad)"></i>fracture line</span><span><i style="background:var(--f-rim)"></i>rim fragment</span><span><i style="background:var(--f-wall)"></i>wall fragment</span><span><i style="background:var(--f-cen)"></i>central fragment</span><span><i style="background:var(--teal)"></i>PLL</span><span><i style="background:#e08a1a"></i>posterior annulus fibres</span><span><i style="background:#e8b0aa"></i>dural sac</span><span><i style="background:#b5d3de"></i>facet cartilage</span><span><i style="background:var(--brass)"></i>rod, Schanz pin</span><span><i style="background:#2f74c6"></i>set screw locked</span><span><i style="background:var(--accent)"></i>force, motion</span></div></div>';
     $("side").innerHTML = h;
     $("mstrip").innerHTML = '<div data-s="' + st.kyph + '"><b>' + kTxt(M.kyph) + '</b><span>Kyphosis</span></div><div data-s="' + st.ha + '"><b>' + pct(M.ha) + '</b><span>Anterior</span></div><div data-s="' + st.hp + '"><b>' + pct(M.hp) + '</b><span>Posterior</span></div><div data-s="' + st.canal + '"><b>' + pct(M.canal) + "</b><span>Canal</span></div>";
   }
@@ -2010,11 +2140,11 @@ var APP = (function () {
   /* ---------- stage overlays ---------- */
   function captionText() {
     var o = R.o;
-    if (S.step === 0) return "Injured segment: wedged L1 in fragments, posterior-wall fragment in the canal, slack PLL.";
+    if (S.step === 0) return "Injured segment: wedged L1 in fragments, posterior-wall fragment in the canal, posterior annulus and PLL slack.";
     if (S.step === 1) return "Screws previewed in the injured spine. Change the trajectory and watch the entry point shift.";
     if (S.step === 4) return "";
     if (S.step === 3) return S.ventral ? (S.injury === "a3" ? "Cage replaces the injured disc and endplate." : "Corpectomy and expandable vertebral body replacement.") : S.lam ? "Laminectomy: the fragment is impacted ventrally under vision." : "Check the canal and the load-sharing score before you finish.";
-    if (S.tech === 0) return o.blocked ? "Tissue limit: the rod stands proud of the heads and cannot be seated." : S.seat <= 0 ? (S.rod === "pre" ? "Rod contoured outside the wound. Nothing moves yet." : "Straight rod, ready to be seated.") : S.seat < 1 ? "Rod pushed into the tulips: the vertebrae rotate onto the rod." : o.distr > 0 ? "Heads slide along the rod. The posterior wall lengthens, the PLL tightens." : "Set screws tight. The spine has taken the shape of the rod.";
+    if (S.tech === 0) return o.blocked ? "Tissue limit: the rod stands proud of the heads and cannot be seated." : S.seat <= 0 ? (S.rod === "pre" ? "Rod contoured outside the wound. Nothing moves yet." : "Straight rod, ready to be seated.") : S.seat < 1 ? "Rod pushed into the tulips: the vertebrae rotate onto the rod." : o.distr > 0 ? "Heads slide along the rod. The posterior wall lengthens, posterior annulus and PLL tighten." : "Set screws tight. The spine has taken the shape of the rod.";
     if (S.tech === 1) return o.omegaC == null ? "Open polyaxial head: the rod rotates about the screw head." : o.blocked ? "Tissue limit: the rod cannot be brought into the caudal heads." : S.cseat <= 0 ? "Rod and cranial screw are one rigid unit. The caudal end stands off dorsally." : S.cseat < 1 ? "Cantilever over the index screw: the cranial vertebra is levered upright." : o.distr > 0 ? "Cranial head slides cranially along the locked rod." : "Rod captured caudally. Set screws tight.";
     return o.J <= 0 ? "Pins, clamps and rod mounted. Clamps " + (S.cwash ? "stop at the C-washers." : "slide freely.") : !S.nuts ? "Pin ends are brought together. Rotation about the " + (o.cor === "rod" ? "rod." : "posterior wall.") : o.distr > 0 ? "Clamps distracted along the rod." : "Nuts tight: the construct is angle-stable.";
   }
@@ -2074,7 +2204,7 @@ var APP = (function () {
     if (S.tech === 1) pts.push(c === "poly" ? (S.lockC ? "You chose the correction yourself: " + Math.round(S.A) + "° of dorsal rod angle, frozen by the cranial set screw, became lordosing leverage." : "The cranial polyaxial head was never locked, so no cantilever was possible.") : "The monoaxial cranial screw fixed the rod at 90°; the cantilever restored what its trajectory dictated.");
     if (S.tech === 1 && k === "poly") pts.push("The caudal polyaxial screws captured the rod without correcting the segment below the fracture.");
     if (S.tech === 2) pts.push(S.cwash ? "C-washers moved the centre of rotation to the rod, so the posterior wall opened while you lordosed." : "With free clamps the pins hinged on the fractured posterior wall" + (M.canal < M.canal0 + 1 && !S.lam && !M.corpectomy ? ", which pushed the fragment further into the canal." : "."));
-    pts.push(R.o.distr > 0 ? "Distraction of " + R.o.distr.toFixed(1) + " mm restored the posterior wall to " + pct(M.hp) + (R.inj.pll ? " and tensioned the PLL." : ", but the torn PLL could not reduce the fragment.") : "No distraction was applied: the posterior wall stayed at " + pct(M.hp) + ", the PLL slack.");
+    pts.push(R.o.distr > 0 ? "Distraction of " + R.o.distr.toFixed(1) + " mm restored the posterior wall to " + pct(M.hp) + (R.inj.pll ? " and tensioned the posterior annulus and the PLL." : ", but the torn posterior ligaments could not reduce the fragment.") : "No distraction was applied: the posterior wall stayed at " + pct(M.hp) + ", posterior annulus and PLL slack.");
     if (R.o.overDistr > 1.2) pts.push("You distracted " + R.o.overDistr.toFixed(1) + " mm beyond what the body could take up. That length went into the discs.");
     if (R.o.blocked) pts.push(S.tech === 2 ? "The posterior column was out to length before the kyphosis was fully corrected; the soft tissues stopped the manoeuvre." : "The construct prescribed more lordosis than the soft tissues allow, so the rod could not be seated.");
     if (!M.corpectomy && M.haFrac > 0.5) pts.push("Rim and wall fragments followed their ligaments; the central endplate fragments stayed impacted" + (M.supported ? ", bridged by the anterior implant." : " and left a void of about " + Math.round(M.voidFrac * 100) + "% of the body height."));

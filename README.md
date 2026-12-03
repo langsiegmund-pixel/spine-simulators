@@ -2,7 +2,7 @@
 
 Built files of browser-based teaching simulators for spine surgery. This repository only serves the web pages; it contains no build tooling.
 
-- **Reduction Simulator 3D** (`reduction/`), version 3.2.1: posterior reduction of thoracolumbar burst fractures (AO Spine A3/A4). Installable on iPad via Safari, Share, "Add to Home Screen"; runs offline after the first visit.
+- **Reduction Simulator 3D** (`reduction/`), version 3.3.0: posterior reduction of thoracolumbar burst fractures (AO Spine A3/A4). Installable on iPad via Safari, Share, "Add to Home Screen"; runs offline after the first visit.
 - **10 Steps to TLIF** (`tlif/`), version 0.9: open TLIF L4/5 in ten steps. Home-screen web app, offline after the first visit.
 - **10 Steps to C1/2 Fusion** (`c1c2/`), version 0.2: C1/2 fusion after Harms/Goel in ten steps. Home-screen web app, offline after the first visit. This web version contains no clinical images.
 - **Locked Facet Reduction** (`facets/`), version 0.3: closed, anterior and posterior reduction of locked facets C5/6. Home-screen web app, offline after the first visit.
